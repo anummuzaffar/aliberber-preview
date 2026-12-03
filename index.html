@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Aliberber Homepage Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm marketplace, warm, uncluttered (client: "current is too busy")
+   IDEA a quiet riad shop: real rugs on ivory, nothing competing with the photos
+   PICTURE real rug photography: courtyard hero, eight live listings
+   COLOUR ivory ground, indigo ink, terracotta actions, sand highlights, green shipping
+   TYPE Fraunces display + Inter text
+   LAYOUT laptop: compact hero text|photo, products start ~560px; phone: short photo, headline, products in first scroll */
+:root{color-scheme:light;--bg:#F8F5EF;--ink:#252944;--terra:#A3442D;--terra-d:#86361F;--sand:#E8DBCA;--green:#376447;--muted:#62657a;--line:#e6ddd0}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit;text-decoration:none}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.note{background:var(--sand);color:var(--ink);font-size:12.5px;text-align:center;padding:6px 16px}
+.top{display:flex;align-items:center;gap:24px;padding-block:14px}
+.logo img{height:34px;width:auto;display:block}
+.search{flex:1;max-width:560px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 6px 0 12px;color:var(--muted)}
+.search input{flex:1;border:0;padding:10px 0;font:15px Inter,sans-serif;color:var(--ink);background:none;outline:0}
+.util{display:flex;gap:18px;align-items:center;margin-left:auto;font-size:13px;color:var(--muted)}
+.util a{display:flex;color:var(--ink)}
+.sell-link{color:var(--terra)!important;font-weight:600;white-space:nowrap;font-size:14px}
+nav{display:flex;gap:26px;font-size:14px;font-weight:500;padding-bottom:12px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap}
+nav a:hover{color:var(--terra)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:44px;align-items:center;padding-block:32px 22px}
+.hero h1{font-size:clamp(34px,4.2vw,52px)}
+.hero p{color:var(--muted);font-size:17px;margin:14px 0 22px;max-width:36ch}
+.btn{display:inline-block;background:var(--terra);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--terra-d)}
+.hero-ph{border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:var(--sand)}
+.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
+.trust{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13.5px;border-block:1px solid var(--line);padding:11px 0}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust svg{color:var(--green);width:17px;height:17px}
+section{padding-block:30px 6px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.sh h2{font-size:clamp(24px,2.6vw,30px)}
+.sh a{font-size:14px;color:var(--terra);font-weight:600;white-space:nowrap}
+.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.size{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.size:hover{border-color:var(--terra)}
+.size i{flex:none;border:1.5px solid var(--terra);background:var(--sand);border-radius:2px}
+.size b{display:block;font-weight:600}
+.size small{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.ph{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.03)}
+.heart{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(248,245,239,.95);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.heart svg{width:18px;height:18px}
+.heart.on{color:var(--terra)}
+.heart.on svg{fill:currentColor}
+.vid{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:5px;background:rgba(37,41,68,.86);color:#fff;font-size:12px;font-weight:600;border-radius:20px;padding:4px 10px 4px 8px}
+.vid svg{width:11px;height:11px;fill:#fff;stroke:none}
+.meta{padding-top:10px}
+.meta h3{font:500 15px/1.35 Inter,sans-serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta .sz{color:var(--muted);font-size:13px}
+.meta .pr{font-weight:600;font-size:16px;margin-top:2px}
+.meta .ship{color:var(--green);font-size:13px;font-weight:500}
+.maker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:var(--sand);border-radius:12px;overflow:hidden}
+.maker img{width:100%;height:100%;min-height:300px;max-height:420px;object-fit:cover;display:block}
+.maker .tx{padding:36px 40px;align-self:center}
+.maker h2{font-size:32px}
+.maker .loc{color:var(--muted);font-size:14px;margin:6px 0 16px}
+.maker blockquote{margin:0 0 20px;font:italic 500 19px/1.5 Fraunces,serif;max-width:42ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:12px;background:#fff}
+.step{padding:20px}
+.step+.step{border-left:1px solid var(--line)}
+.step span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sand);color:var(--terra);font-weight:600;margin-bottom:10px}
+.step b{display:block;font-weight:600}
+.step p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.news{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:34px;padding-block:26px}
+.news h2{font-size:24px}
+.news p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.news form{display:flex;gap:8px;flex-wrap:wrap}
+.news input{padding:11px 12px;border-radius:8px;border:1px solid var(--line);font:16px Inter,sans-serif;width:260px;background:#fff}
+footer{background:var(--ink);color:#d9d6e4;padding-block:26px;font-size:14px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+footer img{height:26px;filter:brightness(0) invert(1)}
+footer .sell-link{color:#F2C8B9!important}
+.pay{margin-left:auto;color:#a3a6bd;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(3){border-left:0}.step:nth-child(n+3){border-top:1px solid var(--line)}.search{display:none}}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:16px;padding-block:14px 16px}.hero-ph{order:-1;aspect-ratio:16/9}.hero p{font-size:15px;margin:8px 0 14px}.maker{grid-template-columns:1fr}.maker img{min-height:0;aspect-ratio:4/3}.maker .tx{padding:22px 20px}.maker h2{font-size:26px}.sizes{grid-template-columns:1fr}.util .lang{display:none}.pay{margin-left:0}.logo img{height:28px}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.step+.step{border-left:0;border-top:1px solid var(--line)}.news input{width:100%}}
+</style>
+</head>
+<body>
+
+<div class="note">Preview with sample listings. Hero and maker photos will be replaced by the client's own photos.</div>
+
+<header class="wrap">
+  <div class="top">
+    <a class="logo" href="#"><img src="logo.svg" alt="Aliberber"></a>
+    <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search Beni Ouarain, 200 × 300 cm, red vintage…"></label>
+    <div class="util">
+      <span class="lang">EN · EUR</span>
+      <a class="sell-link" href="#sell">Sell on Aliberber</a>
+      <a href="#" aria-label="Favourites"><svg class="i" viewBox="0 0 24 24"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6Z"/></svg></a>
+      <a href="#" aria-label="Account"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+      <a href="#" aria-label="Cart"><svg class="i" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
+    </div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>One-of-a-kind Berber rugs, straight from the makers.</h1>
+      <p>Handwoven in Morocco and sold directly by the artisans who make them.</p>
+      <a class="btn" href="#new">Explore rugs</a>
+    </div>
+    <div class="hero-ph"><img src="img/166_1.jpg" alt="A red Boujaad rug in a Moroccan courtyard"></div>
+  </div>
+
+  <div class="trust">
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Buyer protection</span>
+    <span><svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>Verified makers</span>
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Tracked shipping, included in the EU</span>
+  </div>
+
+  <section id="sizesec"><div class="sh"><h2>Shop by size</h2><a href="#">Filter by exact size</a></div><div class="sizes" id="sizes"></div></section>
+
+  <section id="new"><div class="sh"><h2>New this week</h2><a href="#">View all</a></div><div class="grid" id="grid"></div></section>
+
+  <section id="makers"></section>
+
+  <section>
+    <div class="sh"><h2>How buyer protection works</h2></div>
+    <div class="steps">
+      <div class="step"><span>1</span><b>You pay</b><p>Your payment is held safely by Aliberber.</p></div>
+      <div class="step"><span>2</span><b>Maker ships</b><p>Your rug ships with tracking.</p></div>
+      <div class="step"><span>3</span><b>You receive</b><p>Check the rug matches its listing.</p></div>
+      <div class="step"><span>4</span><b>Maker is paid</b><p>Only after you confirm.</p></div>
+    </div>
+  </section>
+
+  <div class="news">
+    <div><h2>New rugs, once a week</h2><p>Fresh listings from our makers. No spam.</p></div>
+    <form id="nf"><input id="email" type="email" placeholder="Your email address" required><button class="btn">Subscribe</button></form>
+  </div>
+</main>
+
+<footer><div class="wrap"><img src="logo.svg" alt="Aliberber"><a class="sell-link" href="#sell">Sell on Aliberber</a><a href="#">Buyer help</a><a href="#">About</a><span class="pay">Visa · Mastercard · PayPal · iDEAL · Klarna</span></div></footer>
+
+<script>
+{
+// Sample data from the project mockups. Counts drive the hide-empty rules.
+const cats=[["Beni Ouarain",42],["Boujaad",18],["Azilal",9],["Beni Mguild",12],["Boucherouite",6],["Taznakht",3],["Kilim / Hanbel",0],["Vintage",23],["Runners",0]];
+const sizes=[["Small","Up to 120 × 180 cm",14,22,30],["Medium","170 × 240 cm",26,26,34],["Large","200 × 300 cm",8,30,40],["Oversized","300 × 400 cm and up",0,34,44]];
+const sellers=[{name:"Atelier Itto",role:"Artisan",place:"Azilal, High Atlas",img:"384_0"}];
+const rugs=[
+ ["388_0","Minimal Beni Ouarain with black lines",150,240,420,1],
+ ["179_0","Vintage Boujaad in magenta and violet",190,310,780,0],
+ ["217_0","Azilal colour block rug, pink and teal",150,240,460,1],
+ ["291_0","Beni Mguild in deep violet",175,260,640,0],
+ ["343_0","Beni Ouarain, blue and red lines",170,250,540,0],
+ ["363_0","Boucherouite patchwork, pink and turquoise",140,220,350,1],
+ ["290_0","Boujaad with red and gold diamonds",160,250,560,0],
+ ["373_0","Taznakht rug in terracotta and rose",120,190,380,0]];
+
+// Rule: hide categories with 0 items; counters only from 10.
+document.getElementById('nav').innerHTML=cats.filter(c=>c[1]>0).map(c=>`<a href="#">${c[0]}</a>`).join('');
+const vs=sizes.filter(s=>s[2]>0);
+document.getElementById('sizes').innerHTML=vs.map(s=>`<a class="size" href="#"><i style="width:${s[3]}px;height:${s[4]}px"></i><span><b>${s[0]}</b><small>${s[1]}${s[2]>=10?' · '+s[2]+' rugs':''}</small></span></a>`).join('');
+if(!vs.length)document.getElementById('sizesec').hidden=true;
+
+const heart='<svg class="i" viewBox="0 0 24 24"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6Z"/></svg>';
+const play='<svg class="i" viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>';
+document.getElementById('grid').innerHTML=rugs.map(r=>`<a class="card" href="#"><div class="ph"><img src="img/${r[0]}.jpg" alt="${r[1]}" loading="lazy"><button class="heart" type="button" aria-label="Save to favourites">${heart}</button>${r[5]?`<span class="vid">${play}Video</span>`:''}</div><div class="meta"><h3>${r[1]}</h3><div class="sz">${r[2]} × ${r[3]} cm</div><div class="pr">€${r[4]}</div><div class="ship">Shipping included</div></div></a>`).join('');
+document.querySelectorAll('.heart').forEach(b=>b.onclick=e=>{e.preventDefault();b.classList.toggle('on')});
+
+// Rule: seller grid only from 4 sellers; until then one maker story.
+const m=sellers[0];
+document.getElementById('makers').innerHTML=sellers.length>=4?'':`<div class="maker"><img src="img/${m.img}.jpg" alt="Rug by ${m.name} drying outside"><div class="tx"><h2>Meet ${m.name}</h2><div class="loc">${m.role} · ${m.place}</div><blockquote>"I weave the way my mother taught me, with wool from our own sheep and patterns passed down for generations."</blockquote><a class="btn" href="#">Visit the shop</a></div></div>`;
+
+document.getElementById('nf').onsubmit=e=>{e.preventDefault();e.target.innerHTML='<p style="margin:0">Thanks! (Preview only, nothing was sent.)</p>';};
+}
+</script>
+</body>
+</html>
